@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#05050A" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="One-tap guitar practice: hear it, find it, play it." />
+    <meta name="description" content="Turn guitar tab into an assisted play-along that listens to you. Plus a tuner." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FRETWIRE" />
-    <link rel="icon" href="/fretwire/icon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/fretwire/icons/apple-touch-icon.png" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
     <title>FRETWIRE</title>
-    <style>html,body{background:#05050a}</style>
-    <script type="module" crossorigin src="/fretwire/assets/index-ngkNicYT.js"></script>
-    <link rel="stylesheet" crossorigin href="/fretwire/assets/index-BF1z_z6w.css">
-  <link rel="manifest" href="/fretwire/manifest.webmanifest"></head>
+  </head>
   <body>
-    <div id="root"></div>
+    <div id="app"></div>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>
