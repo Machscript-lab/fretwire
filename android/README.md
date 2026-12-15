@@ -6,6 +6,8 @@ over other apps for volume, mute and stop.
 
 - Never takes audio focus, so other apps keep playing.
 - Runs as a foreground service (microphone type) with a notification: Mute / Stop.
+- Tones: clean, classic heavy metal, vaporwave synth. They change only what you
+  hear; Yousician still records the dry guitar.
 - Auto-picks the USB input and re-connects when the iRig is unplugged and replugged.
 - Low-latency output path; the buffer grows by itself if it hears crackles.
 

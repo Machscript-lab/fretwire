@@ -31,6 +31,8 @@ class AudioEngine(private val context: Context) {
     /** Linear gain applied to the guitar signal. */
     @Volatile var gain = 1f
     @Volatile var muted = false
+    /** Effect on what this app plays back. Other apps record the input separately. */
+    @Volatile var tone = Tone.CLEAN
 
     /** Input peak level, 0..1, decaying. For meters. */
     @Volatile var level = 0f
@@ -147,18 +149,25 @@ class AudioEngine(private val context: Context) {
             val buf = FloatArray(burst)
             var lastUnderruns = track.underrunCount
             var tick = 0
+            var activeTone = Tone.CLEAN
+            var effect: Effect? = null
             while (running) {
                 val n = rec.read(buf, 0, burst, AudioRecord.READ_BLOCKING)
                 if (n < 0) throw IllegalStateException("Input stopped (error $n)")
                 if (n == 0) continue
 
+                val wanted = tone
+                if (wanted != activeTone) {
+                    activeTone = wanted
+                    effect = wanted.create(sampleRate)
+                }
                 val g = if (muted) 0f else gain
                 var peak = 0f
                 for (i in 0 until n) {
                     val x = buf[i]
                     val a = abs(x)
                     if (a > peak) peak = a
-                    buf[i] = softClip(x * g)
+                    buf[i] = softClip((effect?.process(x) ?: x) * g)
                 }
                 level = max(peak, level * 0.85f)
 

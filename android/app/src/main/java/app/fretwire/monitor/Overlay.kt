@@ -36,6 +36,7 @@ class Overlay(private val context: Context, private val onClose: () -> Unit) {
     private val bubble = BubbleView(context)
     private val panel = LinearLayout(context)
     private val muteBtn = TextView(context)
+    private val toneBtn = TextView(context)
     private val seek = SeekBar(context)
     private var seeking = false
     private var shown = false
@@ -61,6 +62,7 @@ class Overlay(private val context: Context, private val onClose: () -> Unit) {
             bubble.live = e.running && !e.silenced
             bubble.invalidate()
             muteBtn.text = if (e.muted) "UNMUTE" else "MUTE"
+            toneBtn.text = e.tone.short
             if (!seeking && seek.progress != Monitor.volume) seek.progress = Monitor.volume
             handler.postDelayed(this, 50)
         }
@@ -90,6 +92,14 @@ class Overlay(private val context: Context, private val onClose: () -> Unit) {
         }
         panel.addView(muteBtn)
 
+        toneBtn.apply {
+            setTextColor(0xFF3DF2B0.toInt())
+            textSize = 13f
+            setPadding(context.dp(8), context.dp(10), context.dp(8), context.dp(10))
+            setOnClickListener { Monitor.tone = Monitor.tone.next() }
+        }
+        panel.addView(toneBtn)
+
         seek.max = 100
         seek.progress = Monitor.volume
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -99,7 +109,7 @@ class Overlay(private val context: Context, private val onClose: () -> Unit) {
             override fun onStartTrackingTouch(s: SeekBar) { seeking = true }
             override fun onStopTrackingTouch(s: SeekBar) { seeking = false }
         })
-        panel.addView(seek, LinearLayout.LayoutParams(context.dp(150), context.dp(44)))
+        panel.addView(seek, LinearLayout.LayoutParams(context.dp(110), context.dp(44)))
 
         panel.addView(iconButton("⚙") {
             context.startActivity(

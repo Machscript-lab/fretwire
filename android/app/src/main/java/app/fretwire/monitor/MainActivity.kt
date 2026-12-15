@@ -45,6 +45,7 @@ class MainActivity : Activity() {
     private lateinit var volumeLabel: TextView
     private lateinit var volume: SeekBar
     private lateinit var mute: Switch
+    private lateinit var toneSpinner: Spinner
     private lateinit var inputSpinner: Spinner
     private lateinit var outputSpinner: Spinner
     private lateinit var lowLatency: Switch
@@ -80,6 +81,8 @@ class MainActivity : Activity() {
         super.onResume()
         am.registerAudioDeviceCallback(deviceCallback, handler)
         loadDevices()
+        // The floating control can change the tone while this screen is away.
+        toneSpinner.setSelection(Monitor.tone.ordinal)
         syncing = true
         floating.isChecked = Monitor.floating && Settings.canDrawOverlays(this)
         syncing = false
@@ -357,6 +360,15 @@ class MainActivity : Activity() {
 
         mute = switch("Mute guitar", Monitor.muted) { Monitor.muted = it }
         col.addView(mute)
+
+        col.addView(label("Tone (only in your headphones)"))
+        toneSpinner = Spinner(this)
+        setSpinner(toneSpinner, Tone.entries.map { it.label }, Monitor.tone.ordinal)
+        toneSpinner.onItemSelectedListener = selected { pos ->
+            val tone = Tone.entries[pos]
+            if (tone != Monitor.tone) Monitor.tone = tone
+        }
+        col.addView(toneSpinner)
 
         col.addView(label("Guitar input"))
         inputSpinner = Spinner(this)

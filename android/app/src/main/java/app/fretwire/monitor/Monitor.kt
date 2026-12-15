@@ -29,6 +29,7 @@ object Monitor {
         prefs = app.getSharedPreferences("monitor", Context.MODE_PRIVATE)
         engine = AudioEngine(app)
         engine.gain = sliderToGain(volume)
+        engine.tone = tone
     }
 
     fun addListener(l: () -> Unit) = listeners.add(l)
@@ -41,6 +42,14 @@ object Monitor {
         set(v) {
             prefs.edit().putInt("volume", v.coerceIn(0, 100)).apply()
             engine.gain = sliderToGain(v)
+            changed()
+        }
+
+    var tone: Tone
+        get() = Tone.entries.firstOrNull { it.name == prefs.getString("tone", null) } ?: Tone.CLEAN
+        set(v) {
+            prefs.edit().putString("tone", v.name).apply()
+            engine.tone = v
             changed()
         }
 
