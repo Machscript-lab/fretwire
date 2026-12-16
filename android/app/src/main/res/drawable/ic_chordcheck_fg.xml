@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- two "strings" with dots (a power chord), and a check mark -->
+    <path android:strokeColor="#55FFFFFF" android:strokeWidth="2" android:pathData="M34,36 L34,72 M44,36 L44,72" />
+    <path android:fillColor="#3DF2B0" android:pathData="M34,46m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path android:fillColor="#3DF2B0" android:pathData="M44,58m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path android:strokeColor="#3DF2B0" android:strokeWidth="6" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M56,55 L64,63 L78,45" />
+</vector>

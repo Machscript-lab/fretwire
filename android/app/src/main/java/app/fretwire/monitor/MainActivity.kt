@@ -338,6 +338,17 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { topMargin = dp(16) })
 
+        col.addView(Button(this).apply {
+            text = "Power chords not detected? Run Chord Check"
+            textSize = 14f
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply {
+                cornerRadius = dp(23).toFloat()
+                setStroke(dp(1), 0x88FFFFFF.toInt())
+            }
+            setOnClickListener { startActivity(Intent(this@MainActivity, ChordCheckActivity::class.java)) }
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(46)).apply { topMargin = dp(12) })
+
         volumeLabel = label("Guitar volume")
         col.addView(volumeLabel)
         volume = SeekBar(this).apply {
